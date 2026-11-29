@@ -8,7 +8,6 @@ internal sealed class SubmissionAuditConfiguration : IEntityTypeConfiguration<Su
 {
     public void Configure(EntityTypeBuilder<SubmissionAudit> b)
     {
-        b.ToTable("SubmissionAudits");
         b.Property(a => a.Action).HasConversion<string>().HasMaxLength(30);
         b.Property(a => a.FromStatus).HasConversion<string>().HasMaxLength(20);
         b.Property(a => a.ToStatus).HasConversion<string>().HasMaxLength(20);
