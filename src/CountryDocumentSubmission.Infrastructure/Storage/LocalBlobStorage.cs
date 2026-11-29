@@ -3,12 +3,6 @@ using Microsoft.Extensions.Options;
 
 namespace CountryDocumentSubmission.Infrastructure.Storage;
 
-public sealed class BlobStorageOptions
-{
-    public const string SectionName = "BlobStorage";
-    public string RootPath { get; set; } = "blobs";
-}
-
 public sealed class LocalBlobStorage : IBlobStorage
 {
     private readonly string _root;
