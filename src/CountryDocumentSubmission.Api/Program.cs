@@ -39,7 +39,7 @@ builder.Services.AddSwaggerGen(options =>
         Type = SecuritySchemeType.ApiKey,
         In = ParameterLocation.Header,
         Name = HeaderAuthenticationHandler.HeaderName,
-        Description = "Development auth: the id of a seeded user (see README), e.g. 1."
+        Description = "Development auth: the id of a seeded user (see README), e.g. 00000000-0000-0000-0001-000000000001."
     });
     options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
     {

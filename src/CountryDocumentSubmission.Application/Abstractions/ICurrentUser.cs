@@ -4,9 +4,9 @@ namespace CountryDocumentSubmission.Application.Abstractions;
 
 public interface ICurrentUser
 {
-    int Id { get; }
+    Guid Id { get; }
 
-    bool HasRole(int countryId, Role role);
+    bool HasRole(Guid countryId, Role role);
 
-    IReadOnlyCollection<int> CountryIds { get; }
+    IReadOnlyCollection<Guid> CountryIds { get; }
 }

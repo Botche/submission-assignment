@@ -1,3 +1,3 @@
 namespace CountryDocumentSubmission.Api.Contracts;
 
-public sealed record SubmitRequest(int ReviewerId);
+public sealed record SubmitRequest(Guid ReviewerId);

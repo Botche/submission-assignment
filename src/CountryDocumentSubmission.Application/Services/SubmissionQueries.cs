@@ -79,7 +79,7 @@ public sealed class SubmissionQueries(
                 join d in db.Documents on a.DocumentId equals d.Id into docs
                 from d in docs.DefaultIfEmpty()
                 where a.SubmissionId == submissionId
-                orderby a.Id
+                orderby a.OccurredAt
                 select new AuditEntryDto(
                     a.Id, a.Action, a.ActorId, actor.Name, a.FromStatus, a.ToStatus,
                     a.DocumentId, d == null ? null : d.Version, a.ReviewerId, a.Comment, a.OccurredAt))

@@ -6,7 +6,7 @@ namespace CountryDocumentSubmission.UnitTests;
 public class DocumentMetadataTests
 {
     private static DocumentMetadata NewDocument(Guid? submissionId = null) => DocumentMetadata.Create(
-        1, "decision.pdf", "application/pdf", 10, "hash", "blob", 1, DateTime.UnixEpoch, submissionId);
+        1, "decision.pdf", "application/pdf", 10, "hash", "blob", Guid.NewGuid(), DateTime.UnixEpoch, submissionId);
 
     [Fact]
     public void New_document_can_be_linked_to_a_submission()

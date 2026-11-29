@@ -7,5 +7,5 @@ public sealed record DocumentDto(
     string ContentType,
     long SizeBytes,
     string Sha256,
-    int UploadedById,
+    Guid UploadedById,
     DateTime UploadedAt);

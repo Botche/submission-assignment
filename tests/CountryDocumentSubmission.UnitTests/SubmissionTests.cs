@@ -6,11 +6,11 @@ namespace CountryDocumentSubmission.UnitTests;
 
 public class SubmissionTests
 {
-    private const int EditorId = 1;
-    private const int ReviewerId = 2;
+    private static readonly Guid EditorId = Guid.NewGuid();
+    private static readonly Guid ReviewerId = Guid.NewGuid();
     private static readonly DateTime Now = new(2026, 1, 1, 9, 0, 0, DateTimeKind.Utc);
 
-    private static Submission NewDraft() => Submission.Create(1, "Budget decision", EditorId, Guid.NewGuid(), Now);
+    private static Submission NewDraft() => Submission.Create(Guid.NewGuid(), "Budget decision", EditorId, Guid.NewGuid(), Now);
 
     private static Submission InStatus(SubmissionStatus status)
     {
@@ -31,7 +31,7 @@ public class SubmissionTests
     public void Create_starts_as_draft_with_document()
     {
         var documentId = Guid.NewGuid();
-        var s = Submission.Create(1, "  Title  ", EditorId, documentId, Now);
+        var s = Submission.Create(Guid.NewGuid(), "  Title  ", EditorId, documentId, Now);
 
         Assert.Equal(SubmissionStatus.Draft, s.Status);
         Assert.Equal(documentId, s.DocumentId);
@@ -41,7 +41,7 @@ public class SubmissionTests
     [Fact]
     public void Create_without_document_fails()
     {
-        Assert.Throws<DomainValidationException>(() => Submission.Create(1, "Title", EditorId, Guid.Empty, Now));
+        Assert.Throws<DomainValidationException>(() => Submission.Create(Guid.NewGuid(), "Title", EditorId, Guid.Empty, Now));
     }
 
     [Fact]

@@ -1,6 +1,6 @@
 using System.Net;
 using CountryDocumentSubmission.Application.Dtos;
-using static CountryDocumentSubmission.IntegrationTests.Users;
+using static CountryDocumentSubmission.Infrastructure.Persistence.SeedData;
 
 namespace CountryDocumentSubmission.IntegrationTests;
 
@@ -9,8 +9,9 @@ public class AuthorizationTests(ApiFactory factory) : IClassFixture<ApiFactory>
     private readonly HttpClient _bgEditor = factory.ClientFor(BgEditor);
     private readonly HttpClient _bgReviewer = factory.ClientFor(BgReviewer);
 
-    private async Task<SubmissionDto> PendingReviewAsync(int reviewerId = BgReviewer)
+    private async Task<SubmissionDto> PendingReviewAsync(Guid? reviewerId = null)
     {
+        reviewerId ??= BgReviewer;
         var s = await _bgEditor.CreateSubmissionOkAsync();
         await (await _bgEditor.PostActionAsync(s.Id, "submit", new { reviewerId })).EnsureStatusAsync(HttpStatusCode.OK);
         return s;
@@ -18,8 +19,8 @@ public class AuthorizationTests(ApiFactory factory) : IClassFixture<ApiFactory>
 
     [Theory]
     [InlineData(null)]
-    [InlineData("999")]
-    [InlineData("not-a-number")]
+    [InlineData("99999999-9999-9999-9999-999999999999")]
+    [InlineData("not-a-guid")]
     public async Task Missing_or_unknown_user_returns_401(string? userId)
     {
         var client = factory.CreateClient();
@@ -77,12 +78,11 @@ public class AuthorizationTests(ApiFactory factory) : IClassFixture<ApiFactory>
         await (await roEditor.PostActionAsync(s.Id, "cancel", new { reason = "x" })).EnsureStatusAsync(HttpStatusCode.NotFound);
     }
 
+    public static TheoryData<Guid> IneligibleReviewers => new() { RoReviewer, RoEditor, BgEditor, Guid.NewGuid() };
+
     [Theory]
-    [InlineData(RoReviewer)]
-    [InlineData(RoEditor)]
-    [InlineData(BgEditor)]
-    [InlineData(12345)]
-    public async Task Submitting_to_an_ineligible_reviewer_returns_400(int reviewerId)
+    [MemberData(nameof(IneligibleReviewers))]
+    public async Task Submitting_to_an_ineligible_reviewer_returns_400(Guid reviewerId)
     {
         var s = await _bgEditor.CreateSubmissionOkAsync();
 

@@ -38,15 +38,15 @@ Every request must send an `X-User-Id` header with a seeded user id. A missing h
 The handler loads the user's country roles from the database on each request. In production, only this handler
 would be replaced (for example with OIDC/JWT via Entra ID); the authorization rules don't depend on it.
 
-| Id | Name             | Country | Roles              | Why it exists                         |
-|----|------------------|---------|--------------------|---------------------------------------|
-| 1  | Elena Petrova    | BG      | Editor             | Main editor                           |
-| 2  | Ivan Georgiev    | BG      | Reviewer           | Main reviewer                         |
-| 3  | Maria Dimitrova  | BG      | Reviewer           | Second reviewer (non-assigned checks) |
-| 4  | Andrei Popescu   | RO      | Editor             | Other country                         |
-| 5  | Ioana Ionescu    | RO      | Reviewer           | Other country                         |
-| 6  | Nikolai Stoyanov | BG      | Editor + Reviewer  | Separation of duties                  |
-| 7  | Sofia Marin      | BG, RO  | Reviewer           | Multi-country reviewer                |
+| Id                                     | Name             | Country | Roles              | Why it exists                         |
+|----------------------------------------|------------------|---------|--------------------|---------------------------------------|
+| `00000000-0000-0000-0001-000000000001` | Elena Petrova    | BG      | Editor             | Main editor                           |
+| `00000000-0000-0000-0001-000000000002` | Ivan Georgiev    | BG      | Reviewer           | Main reviewer                         |
+| `00000000-0000-0000-0001-000000000003` | Maria Dimitrova  | BG      | Reviewer           | Second reviewer (non-assigned checks) |
+| `00000000-0000-0000-0001-000000000004` | Andrei Popescu   | RO      | Editor             | Other country                         |
+| `00000000-0000-0000-0001-000000000005` | Ioana Ionescu    | RO      | Reviewer           | Other country                         |
+| `00000000-0000-0000-0001-000000000006` | Nikolai Stoyanov | BG      | Editor + Reviewer  | Separation of duties                  |
+| `00000000-0000-0000-0001-000000000007` | Sofia Marin      | BG, RO  | Reviewer           | Multi-country reviewer                |
 
 All names and data are fictional.
 
@@ -88,26 +88,28 @@ assigned reviewer, `404` not found **or in another country**, `409` invalid stat
 
 ```bash
 API=http://localhost:5053/api/v1/submissions
+EDITOR=00000000-0000-0000-0001-000000000001    # Elena Petrova, BG Editor
+REVIEWER=00000000-0000-0000-0001-000000000002  # Ivan Georgiev, BG Reviewer
 
-# 1. Editor (1) creates a submission with document v1
-ID=$(curl -s -H "X-User-Id: 1" -F "file=@decision.pdf" -F "title=Budget 2027" -F "countryCode=BG" $API | jq -r .id)
+# 1. Editor creates a submission with document v1
+ID=$(curl -s -H "X-User-Id: $EDITOR" -F "file=@decision.pdf" -F "title=Budget 2027" -F "countryCode=BG" $API | jq -r .id)
 
-# 2. Editor submits it to reviewer 2
-curl -s -H "X-User-Id: 1" -H "Content-Type: application/json" -d '{"reviewerId":2}' $API/$ID/submit
+# 2. Editor submits it to the reviewer
+curl -s -H "X-User-Id: $EDITOR" -H "Content-Type: application/json" -d "{\"reviewerId\":\"$REVIEWER\"}" $API/$ID/submit
 
 # 3. Reviewer returns it for revision
-curl -s -H "X-User-Id: 2" -H "Content-Type: application/json" -d '{"comment":"Add the cost table"}' $API/$ID/return
+curl -s -H "X-User-Id: $REVIEWER" -H "Content-Type: application/json" -d '{"comment":"Add the cost table"}' $API/$ID/return
 
 # 4. Editor uploads v2 and resubmits; reviewer approves
-curl -s -H "X-User-Id: 1" -F "file=@decision-v2.pdf" $API/$ID/documents
-curl -s -H "X-User-Id: 1" -H "Content-Type: application/json" -d '{"reviewerId":2}' $API/$ID/submit
-curl -s -H "X-User-Id: 2" -H "Content-Type: application/json" -d '{}' $API/$ID/approve
+curl -s -H "X-User-Id: $EDITOR" -F "file=@decision-v2.pdf" $API/$ID/documents
+curl -s -H "X-User-Id: $EDITOR" -H "Content-Type: application/json" -d "{\"reviewerId\":\"$REVIEWER\"}" $API/$ID/submit
+curl -s -H "X-User-Id: $REVIEWER" -H "Content-Type: application/json" -d '{}' $API/$ID/approve
 
 # 5. Editor distributes
-curl -s -H "X-User-Id: 1" -H "Content-Type: application/json" -d '{"recipient":"Regional office"}' $API/$ID/distribute
+curl -s -H "X-User-Id: $EDITOR" -H "Content-Type: application/json" -d '{"recipient":"Regional office"}' $API/$ID/distribute
 
 # History shows both review rounds and which version each action applied to
-curl -s -H "X-User-Id: 1" $API/$ID/history | jq
+curl -s -H "X-User-Id: $EDITOR" $API/$ID/history | jq
 ```
 
 ## Design

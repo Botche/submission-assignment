@@ -3,7 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 using CountryDocumentSubmission.Application.Dtos;
 using CountryDocumentSubmission.Domain.Enums;
-using static CountryDocumentSubmission.IntegrationTests.Users;
+using static CountryDocumentSubmission.Infrastructure.Persistence.SeedData;
 
 namespace CountryDocumentSubmission.IntegrationTests;
 

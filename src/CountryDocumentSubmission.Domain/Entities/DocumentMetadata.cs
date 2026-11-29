@@ -12,7 +12,7 @@ public class DocumentMetadata
     public long SizeBytes { get; private set; }
     public string Sha256 { get; private set; } = null!;
     public string BlobLocation { get; private set; } = null!;
-    public int UploadedById { get; private set; }
+    public Guid UploadedById { get; private set; }
     public DateTime UploadedAt { get; private set; }
 
     private DocumentMetadata() { }
@@ -24,7 +24,7 @@ public class DocumentMetadata
         long sizeBytes,
         string sha256,
         string blobLocation,
-        int uploadedById,
+        Guid uploadedById,
         DateTime uploadedAt,
         Guid? submissionId = null)
     {

@@ -6,15 +6,15 @@ namespace CountryDocumentSubmission.Domain.Entities;
 public class Submission
 {
     public Guid Id { get; private set; }
-    public int CountryId { get; private set; }
+    public Guid CountryId { get; private set; }
     public string Title { get; private set; } = null!;
     public SubmissionStatus Status { get; private set; }
-    public int CreatedById { get; private set; }
+    public Guid CreatedById { get; private set; }
     public DateTime CreatedAt { get; private set; }
 
     public Guid DocumentId { get; private set; }
 
-    public int? AssignedReviewerId { get; private set; }
+    public Guid? AssignedReviewerId { get; private set; }
     public string? RecipientName { get; private set; }
     public DateTime? CompletedAt { get; private set; }
 
@@ -28,7 +28,7 @@ public class Submission
 
     public bool IsDocumentApproved => Status is SubmissionStatus.Approved or SubmissionStatus.Completed;
 
-    public static Submission Create(int countryId, string title, int createdById, Guid documentId, DateTime now)
+    public static Submission Create(Guid countryId, string title, Guid createdById, Guid documentId, DateTime now)
     {
         if (documentId == Guid.Empty) throw new DomainValidationException("A submission requires a document.");
 
@@ -58,7 +58,7 @@ public class Submission
         DocumentId = documentId;
     }
 
-    public void Submit(int reviewerId)
+    public void Submit(Guid reviewerId)
     {
         EnsureStatus("submit", SubmissionStatus.Draft, SubmissionStatus.Returned);
         if (reviewerId == CreatedById)

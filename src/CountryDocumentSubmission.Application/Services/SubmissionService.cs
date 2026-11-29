@@ -90,7 +90,7 @@ public sealed class SubmissionService(
         return SubmissionQueries.ToDto(document);
     }
 
-    public async Task SubmitAsync(Guid submissionId, int reviewerId, CancellationToken ct)
+    public async Task SubmitAsync(Guid submissionId, Guid reviewerId, CancellationToken ct)
     {
         var submission = await access.LoadVisibleAsync(submissionId, ct);
         access.RequireEditor(submission);
@@ -157,7 +157,7 @@ public sealed class SubmissionService(
     }
 
     private void Audit(
-        Submission submission, AuditAction action, SubmissionStatus from, int? reviewerId = null, string? comment = null)
+        Submission submission, AuditAction action, SubmissionStatus from, Guid? reviewerId = null, string? comment = null)
     {
         db.Audits.Add(SubmissionAudit.Record(
             submission.Id, user.Id, action, from, submission.Status, clock.GetUtcNow().UtcDateTime,

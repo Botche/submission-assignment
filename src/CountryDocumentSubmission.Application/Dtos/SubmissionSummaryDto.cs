@@ -7,6 +7,6 @@ public sealed record SubmissionSummaryDto(
     string CountryCode,
     string Title,
     SubmissionStatus Status,
-    int CreatedById,
+    Guid CreatedById,
     DateTime CreatedAt,
-    int? AssignedReviewerId);
+    Guid? AssignedReviewerId);

@@ -23,8 +23,8 @@ public sealed class HeaderAuthenticationHandler(
         if (!Request.Headers.TryGetValue(HeaderName, out var header))
             return AuthenticateResult.NoResult();
 
-        if (!int.TryParse(header, out var userId))
-            return AuthenticateResult.Fail($"{HeaderName} must be an integer.");
+        if (!Guid.TryParse(header, out var userId))
+            return AuthenticateResult.Fail($"{HeaderName} must be a GUID.");
 
         var user = await db.Users.AsNoTracking()
             .Include(u => u.CountryRoles)

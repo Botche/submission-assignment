@@ -6,16 +6,16 @@ namespace CountryDocumentSubmission.Infrastructure.Persistence;
 
 public static class SeedData
 {
-    public const int Bulgaria = 1;
-    public const int Romania = 2;
+    public static readonly Guid Bulgaria = new("00000000-0000-0000-0002-000000000001");
+    public static readonly Guid Romania = new("00000000-0000-0000-0002-000000000002");
 
-    public const int BgEditor = 1;
-    public const int BgReviewer = 2;
-    public const int BgReviewer2 = 3;
-    public const int RoEditor = 4;
-    public const int RoReviewer = 5;
-    public const int BgEditorAndReviewer = 6;
-    public const int MultiCountryReviewer = 7;
+    public static readonly Guid BgEditor = new("00000000-0000-0000-0001-000000000001");
+    public static readonly Guid BgReviewer = new("00000000-0000-0000-0001-000000000002");
+    public static readonly Guid BgReviewer2 = new("00000000-0000-0000-0001-000000000003");
+    public static readonly Guid RoEditor = new("00000000-0000-0000-0001-000000000004");
+    public static readonly Guid RoReviewer = new("00000000-0000-0000-0001-000000000005");
+    public static readonly Guid BgEditorAndReviewer = new("00000000-0000-0000-0001-000000000006");
+    public static readonly Guid MultiCountryReviewer = new("00000000-0000-0000-0001-000000000007");
 
     public static void Apply(ModelBuilder modelBuilder)
     {
@@ -33,14 +33,14 @@ public static class SeedData
             new User { Id = MultiCountryReviewer, Name = "Sofia Marin" });
 
         modelBuilder.Entity<UserCountryRole>().HasData(
-            new UserCountryRole { Id = 1, UserId = BgEditor, CountryId = Bulgaria, Role = Role.Editor },
-            new UserCountryRole { Id = 2, UserId = BgReviewer, CountryId = Bulgaria, Role = Role.Reviewer },
-            new UserCountryRole { Id = 3, UserId = BgReviewer2, CountryId = Bulgaria, Role = Role.Reviewer },
-            new UserCountryRole { Id = 4, UserId = RoEditor, CountryId = Romania, Role = Role.Editor },
-            new UserCountryRole { Id = 5, UserId = RoReviewer, CountryId = Romania, Role = Role.Reviewer },
-            new UserCountryRole { Id = 6, UserId = BgEditorAndReviewer, CountryId = Bulgaria, Role = Role.Editor },
-            new UserCountryRole { Id = 7, UserId = BgEditorAndReviewer, CountryId = Bulgaria, Role = Role.Reviewer },
-            new UserCountryRole { Id = 8, UserId = MultiCountryReviewer, CountryId = Bulgaria, Role = Role.Reviewer },
-            new UserCountryRole { Id = 9, UserId = MultiCountryReviewer, CountryId = Romania, Role = Role.Reviewer });
+            new UserCountryRole { Id = new Guid("00000000-0000-0000-0003-000000000001"), UserId = BgEditor, CountryId = Bulgaria, Role = Role.Editor },
+            new UserCountryRole { Id = new Guid("00000000-0000-0000-0003-000000000002"), UserId = BgReviewer, CountryId = Bulgaria, Role = Role.Reviewer },
+            new UserCountryRole { Id = new Guid("00000000-0000-0000-0003-000000000003"), UserId = BgReviewer2, CountryId = Bulgaria, Role = Role.Reviewer },
+            new UserCountryRole { Id = new Guid("00000000-0000-0000-0003-000000000004"), UserId = RoEditor, CountryId = Romania, Role = Role.Editor },
+            new UserCountryRole { Id = new Guid("00000000-0000-0000-0003-000000000005"), UserId = RoReviewer, CountryId = Romania, Role = Role.Reviewer },
+            new UserCountryRole { Id = new Guid("00000000-0000-0000-0003-000000000006"), UserId = BgEditorAndReviewer, CountryId = Bulgaria, Role = Role.Editor },
+            new UserCountryRole { Id = new Guid("00000000-0000-0000-0003-000000000007"), UserId = BgEditorAndReviewer, CountryId = Bulgaria, Role = Role.Reviewer },
+            new UserCountryRole { Id = new Guid("00000000-0000-0000-0003-000000000008"), UserId = MultiCountryReviewer, CountryId = Bulgaria, Role = Role.Reviewer },
+            new UserCountryRole { Id = new Guid("00000000-0000-0000-0003-000000000009"), UserId = MultiCountryReviewer, CountryId = Romania, Role = Role.Reviewer });
     }
 }

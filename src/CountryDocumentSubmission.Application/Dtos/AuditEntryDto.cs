@@ -3,14 +3,14 @@ using CountryDocumentSubmission.Domain.Enums;
 namespace CountryDocumentSubmission.Application.Dtos;
 
 public sealed record AuditEntryDto(
-    long Id,
+    Guid Id,
     AuditAction Action,
-    int ActorId,
+    Guid ActorId,
     string ActorName,
     SubmissionStatus? FromStatus,
     SubmissionStatus ToStatus,
     Guid? DocumentId,
     int? DocumentVersion,
-    int? ReviewerId,
+    Guid? ReviewerId,
     string? Comment,
     DateTime OccurredAt);

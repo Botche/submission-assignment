@@ -21,7 +21,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         builder.UseSetting("BlobStorage:RootPath", Path.Combine(_root, "blobs"));
     }
 
-    public HttpClient ClientFor(int userId)
+    public HttpClient ClientFor(Guid userId)
     {
         var client = CreateClient();
         client.DefaultRequestHeaders.Add("X-User-Id", userId.ToString());

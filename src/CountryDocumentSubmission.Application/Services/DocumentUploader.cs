@@ -17,7 +17,7 @@ public sealed class DocumentUploader(IBlobStorage blobStorage, TimeProvider cloc
     };
 
     public async Task<DocumentMetadata> StoreAsync(
-        FileUpload? file, int version, int uploadedById, Guid? submissionId, CancellationToken ct)
+        FileUpload? file, int version, Guid uploadedById, Guid? submissionId, CancellationToken ct)
     {
         var contentType = Validate(file);
 
