@@ -136,8 +136,8 @@ src/
   Updating the document row there only fills in a reference; the snapshot content (file, hash, size, version)
   never changes. A new version follows the same idea: insert the document, then move `Submission.DocumentId` to it.
 - **Snapshots and history.** Each upload creates a new `DocumentMetadata` row and a new blob (`FileMode.CreateNew`,
-  never overwritten). Rows and blobs are never updated or deleted. Every audit entry stores the `DocumentId` it
-  applied to, so the history shows which version was submitted, returned and approved.
+  never overwritten). Documents and blobs are never deleted, and their content never changes. Every audit entry
+  stores the `DocumentId` it applied to, so the history shows which version was submitted, returned and approved.
 - **Approved document** = `Submission.DocumentId` once the status is `Approved`/`Completed`. That's safe because
   document changes are rejected after approval (covered by tests).
 - **Server-computed metadata.** SHA-256, size, version, upload time and content type (derived from the allowed
@@ -149,6 +149,8 @@ src/
 
 - Roles are assigned per country. A user can hold both roles and several countries.
 - Any Editor in the submission's country (not only the creator) may edit, submit, distribute or cancel it.
+- Anyone with a role in a country can read all of that country's submissions, including drafts and
+  submissions assigned to another reviewer.
 - A user can't review their own submission, even if they also hold the Reviewer role (separation of duties).
 - Every upload creates a new immutable version; the approved document is the latest version, locked after approval.
 - Cancellation was added as a terminal state, allowed only **before** approval (an approved decision is an official record).
