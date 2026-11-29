@@ -14,7 +14,6 @@ public sealed class SubmissionAccess(IAppDbContext db, ICurrentUser user)
             .Include(s => s.Country)
             .SingleOrDefaultAsync(s => s.Id == submissionId, ct);
 
-        // 404 rather than 403 for other countries, so the submission's existence is not revealed.
         if (submission is null || !user.CountryIds.Contains(submission.CountryId))
             throw new NotFoundException($"Submission {submissionId} was not found.");
 

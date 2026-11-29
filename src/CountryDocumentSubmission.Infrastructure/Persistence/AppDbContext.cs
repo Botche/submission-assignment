@@ -19,7 +19,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
     protected override void ConfigureConventions(ModelConfigurationBuilder builder)
     {
-        // SQLite returns DateTime with Kind = Unspecified; all timestamps are stored as UTC.
         builder.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>();
     }
 
@@ -31,7 +30,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
-        // SQLite has no rowversion type, so refresh the concurrency token on every change.
         foreach (var entry in ChangeTracker.Entries<Submission>())
         {
             if (entry.State == EntityState.Modified) entry.Entity.RowVersion = Guid.NewGuid();

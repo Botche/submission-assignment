@@ -42,7 +42,6 @@ public sealed class SubmissionQueries(
             submission.RecipientName,
             submission.CompletedAt,
             ToDto(current),
-            // Safe because the document is locked once approved.
             submission.IsDocumentApproved ? submission.DocumentId : null);
     }
 

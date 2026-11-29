@@ -29,7 +29,7 @@ public sealed class DocumentUploader(IBlobStorage blobStorage, TimeProvider cloc
         var sha256 = Convert.ToHexStringLower(await SHA256.HashDataAsync(buffer, ct));
 
         buffer.Position = 0;
-        // Blob first: if the DB step fails later the blob is orphaned (accepted; a cleanup job could remove it).
+
         var location = await blobStorage.SaveAsync(buffer, ct);
 
         return DocumentMetadata.Create(

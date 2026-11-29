@@ -31,6 +31,6 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
     protected override void Dispose(bool disposing)
     {
         base.Dispose(disposing);
-        try { Directory.Delete(_root, recursive: true); } catch (IOException) { /* best effort */ }
+        try { Directory.Delete(_root, recursive: true); } catch (IOException) { }
     }
 }

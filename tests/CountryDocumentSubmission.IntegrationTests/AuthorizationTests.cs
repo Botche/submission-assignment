@@ -78,10 +78,10 @@ public class AuthorizationTests(ApiFactory factory) : IClassFixture<ApiFactory>
     }
 
     [Theory]
-    [InlineData(RoReviewer)]   // Reviewer, but in another country
-    [InlineData(RoEditor)]     // not a Reviewer at all
-    [InlineData(BgEditor)]     // the creator
-    [InlineData(12345)]        // does not exist
+    [InlineData(RoReviewer)]
+    [InlineData(RoEditor)]
+    [InlineData(BgEditor)]
+    [InlineData(12345)]
     public async Task Submitting_to_an_ineligible_reviewer_returns_400(int reviewerId)
     {
         var s = await _bgEditor.CreateSubmissionOkAsync();

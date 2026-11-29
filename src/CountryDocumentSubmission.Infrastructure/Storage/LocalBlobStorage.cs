@@ -24,7 +24,6 @@ public sealed class LocalBlobStorage : IBlobStorage
 
     public Task<Stream> OpenReadAsync(string location, CancellationToken cancellationToken)
     {
-        // Locations are server-generated, but never let a stored value escape the root folder.
         var path = Path.Combine(_root, Path.GetFileName(location));
         return Task.FromResult<Stream>(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read));
     }

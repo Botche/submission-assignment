@@ -26,7 +26,6 @@ public sealed class SubmissionService(
 
         var document = await uploader.StoreAsync(file, version: 1, user.Id, submissionId: null, ct);
 
-        // Document and submission reference each other, so they are saved in steps inside one transaction.
         await using var transaction = await db.BeginTransactionAsync(ct);
 
         db.Documents.Add(document);
@@ -63,7 +62,6 @@ public sealed class SubmissionService(
         var submission = await access.LoadVisibleAsync(submissionId, ct);
         access.RequireEditor(submission);
 
-        // Fail before touching blob storage if the document is locked.
         submission.EnsureDocumentEditable("upload a new document version");
 
         var nextVersion = await db.Documents
@@ -81,7 +79,6 @@ public sealed class SubmissionService(
         }
         catch (DbUpdateException)
         {
-            // Unique (SubmissionId, Version): another upload took this version number first.
             throw new ConflictException($"Version {nextVersion} was uploaded by another request. Reload and try again.");
         }
 

@@ -7,7 +7,6 @@ using Microsoft.Extensions.Options;
 
 namespace CountryDocumentSubmission.Api.Auth;
 
-// Development only: trusts the X-User-Id header. In production this handler is replaced by JWT/OIDC.
 public sealed class HeaderAuthenticationHandler(
     IOptionsMonitor<AuthenticationSchemeOptions> options,
     ILoggerFactory logger,
