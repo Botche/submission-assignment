@@ -2,10 +2,6 @@ using CountryDocumentSubmission.Domain.Exceptions;
 
 namespace CountryDocumentSubmission.Domain.Entities;
 
-/// <summary>
-/// An immutable snapshot of an uploaded file. The only field that may change after insert is
-/// <see cref="SubmissionId"/>, which is set exactly once when the document is linked to its submission.
-/// </summary>
 public class DocumentMetadata
 {
     public Guid Id { get; private set; }
@@ -50,7 +46,6 @@ public class DocumentMetadata
         };
     }
 
-    /// <summary>Links the document to its submission. Allowed only once; the content itself never changes.</summary>
     public void LinkToSubmission(Guid submissionId)
     {
         if (SubmissionId is not null && SubmissionId != submissionId)

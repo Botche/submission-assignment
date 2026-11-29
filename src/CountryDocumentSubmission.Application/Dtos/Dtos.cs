@@ -2,7 +2,6 @@ using CountryDocumentSubmission.Domain.Enums;
 
 namespace CountryDocumentSubmission.Application.Dtos;
 
-/// <summary>A file received from the client. Keeps ASP.NET types (IFormFile) out of the Application layer.</summary>
 public sealed record FileUpload(string FileName, string ContentType, long Length, Stream Content);
 
 public sealed record DocumentDto(

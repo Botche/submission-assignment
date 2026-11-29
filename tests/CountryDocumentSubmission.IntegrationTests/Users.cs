@@ -1,6 +1,5 @@
 namespace CountryDocumentSubmission.IntegrationTests;
 
-/// <summary>Seeded user ids (see SeedData).</summary>
 public static class Users
 {
     public const int BgEditor = 1;

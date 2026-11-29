@@ -5,7 +5,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CountryDocumentSubmission.Api.Errors;
 
-/// <summary>The single place where exceptions are translated to HTTP status codes (as ProblemDetails).</summary>
 public sealed class ApiExceptionHandler(IProblemDetailsService problemDetails) : IExceptionHandler
 {
     public async ValueTask<bool> TryHandleAsync(HttpContext context, Exception exception, CancellationToken ct)
@@ -20,7 +19,7 @@ public sealed class ApiExceptionHandler(IProblemDetailsService problemDetails) :
             _ => (0, string.Empty)
         };
 
-        if (status == 0) return false; // Unknown error: let the default handler return 500.
+        if (status == 0) return false;
 
         var detail = exception is DbUpdateConcurrencyException
             ? "The submission was changed by another request. Reload and try again."

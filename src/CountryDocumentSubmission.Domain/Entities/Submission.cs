@@ -3,16 +3,6 @@ using CountryDocumentSubmission.Domain.Exceptions;
 
 namespace CountryDocumentSubmission.Domain.Entities;
 
-/// <summary>
-/// The workflow record. All status transitions live here so the rules are in one place:
-/// <code>
-/// Draft --submit--> PendingReview --approve--> Approved --distribute--> Completed
-///                       |return
-///                       v
-///                   Returned --submit--> PendingReview
-/// Draft / PendingReview / Returned --cancel--> Cancelled
-/// </code>
-/// </summary>
 public class Submission
 {
     public Guid Id { get; private set; }
@@ -22,14 +12,12 @@ public class Submission
     public int CreatedById { get; private set; }
     public DateTimeOffset CreatedAt { get; private set; }
 
-    /// <summary>The current document version. After approval this is the approved snapshot and is locked.</summary>
     public Guid DocumentId { get; private set; }
 
     public int? AssignedReviewerId { get; private set; }
     public string? RecipientName { get; private set; }
     public DateTimeOffset? CompletedAt { get; private set; }
 
-    /// <summary>Optimistic concurrency token, regenerated on every save.</summary>
     public Guid RowVersion { get; set; }
 
     public Country? Country { get; private set; }
@@ -63,7 +51,6 @@ public class Submission
         Title = RequireText(title, "Title");
     }
 
-    /// <summary>Points the submission at a newly uploaded version. Earlier versions stay untouched.</summary>
     public void ReplaceDocument(Guid documentId)
     {
         EnsureDocumentEditable("upload a new document version");
@@ -110,7 +97,6 @@ public class Submission
         Status = SubmissionStatus.Cancelled;
     }
 
-    /// <summary>Throws if the document is locked (only Draft and Returned allow changes).</summary>
     public void EnsureDocumentEditable(string action = "change the document")
     {
         if (!CanChangeDocument)

@@ -21,10 +21,6 @@ public static class DependencyInjection
         return services;
     }
 
-    /// <summary>
-    /// Creates the schema and seed data if the database does not exist. EnsureCreated keeps the exercise
-    /// zero-setup; a real deployment would use EF migrations.
-    /// </summary>
     public static async Task InitializeDatabaseAsync(this IServiceProvider services)
     {
         using var scope = services.CreateScope();

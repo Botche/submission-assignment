@@ -7,11 +7,7 @@ using Microsoft.Extensions.Options;
 
 namespace CountryDocumentSubmission.Api.Auth;
 
-/// <summary>
-/// DEVELOPMENT ONLY. Trusts the X-User-Id header and loads the user's country roles from the database.
-/// In production only this handler would be replaced (JWT/OIDC); authorization stays the same.
-/// Roles are loaded on every request, so a revoked role takes effect immediately.
-/// </summary>
+// Development only: trusts the X-User-Id header. In production this handler is replaced by JWT/OIDC.
 public sealed class HeaderAuthenticationHandler(
     IOptionsMonitor<AuthenticationSchemeOptions> options,
     ILoggerFactory logger,

@@ -4,7 +4,6 @@ using CountryDocumentSubmission.Domain.Enums;
 
 namespace CountryDocumentSubmission.Api.Auth;
 
-/// <summary>Adapts the authenticated ClaimsPrincipal to the Application layer's ICurrentUser.</summary>
 public sealed class HttpCurrentUser : ICurrentUser
 {
     private readonly HashSet<(int CountryId, Role Role)> _roles;

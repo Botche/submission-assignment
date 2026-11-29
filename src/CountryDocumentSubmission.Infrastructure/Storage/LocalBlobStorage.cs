@@ -9,7 +9,6 @@ public sealed class BlobStorageOptions
     public string RootPath { get; set; } = "blobs";
 }
 
-/// <summary>Stores files on local disk under generated names. Swap for Azure Blob / S3 in production.</summary>
 public sealed class LocalBlobStorage : IBlobStorage
 {
     private readonly string _root;
@@ -24,7 +23,6 @@ public sealed class LocalBlobStorage : IBlobStorage
     {
         var name = Guid.NewGuid().ToString("N");
 
-        // CreateNew: a blob is never overwritten.
         await using var file = new FileStream(Path.Combine(_root, name), FileMode.CreateNew, FileAccess.Write);
         await content.CopyToAsync(file, cancellationToken);
         return name;

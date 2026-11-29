@@ -6,7 +6,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CountryDocumentSubmission.Api.Controllers;
 
-/// <summary>Thin HTTP adapter: binds input, calls the Application layer, shapes the response.</summary>
 [ApiController]
 [Route("api/v1/submissions")]
 [Produces("application/json")]

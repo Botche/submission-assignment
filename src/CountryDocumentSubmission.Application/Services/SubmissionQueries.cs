@@ -7,7 +7,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CountryDocumentSubmission.Application.Services;
 
-/// <summary>Read side. Every query is scoped to the countries where the caller holds a role.</summary>
 public sealed class SubmissionQueries(
     IAppDbContext db,
     ICurrentUser user,
@@ -71,7 +70,6 @@ public sealed class SubmissionQueries(
         return new DocumentContent(stream, document.ContentType, document.FileName);
     }
 
-    /// <summary>The audit trail, oldest first. Review rounds are the Submitted → Approved/Returned pairs.</summary>
     public async Task<IReadOnlyList<AuditEntryDto>> GetHistoryAsync(Guid submissionId, CancellationToken ct)
     {
         await access.LoadVisibleAsync(submissionId, ct);
@@ -89,7 +87,6 @@ public sealed class SubmissionQueries(
             .ToListAsync(ct);
     }
 
-    /// <summary>Reviewers the caller could assign in a country (excludes the caller, who would be the creator).</summary>
     public async Task<IReadOnlyList<ReviewerDto>> GetEligibleReviewersAsync(string countryCode, CancellationToken ct)
     {
         var country = await db.Countries.AsNoTracking()

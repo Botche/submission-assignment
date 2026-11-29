@@ -7,10 +7,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CountryDocumentSubmission.Application.Services;
 
-/// <summary>
-/// Workflow commands. Each one follows the same shape:
-/// load → authorize → call the domain → write the audit entry → save (one transaction).
-/// </summary>
 public sealed class SubmissionService(
     IAppDbContext db,
     ICurrentUser user,
@@ -18,11 +14,6 @@ public sealed class SubmissionService(
     DocumentUploader uploader,
     TimeProvider clock)
 {
-    /// <summary>
-    /// Creates a Draft with document v1. The file is saved first; then, in one database transaction:
-    /// 1) insert the document (no submission yet), 2) insert the submission pointing to the document,
-    /// 3) link the document back to the submission.
-    /// </summary>
     public async Task<Guid> CreateAsync(string countryCode, string title, FileUpload? file, CancellationToken ct)
     {
         var country = await db.Countries.SingleOrDefaultAsync(c => c.Code == countryCode.ToUpper(), ct)
@@ -35,6 +26,7 @@ public sealed class SubmissionService(
 
         var document = await uploader.StoreAsync(file, version: 1, user.Id, submissionId: null, ct);
 
+        // Document and submission reference each other, so they are saved in steps inside one transaction.
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
 
         db.Documents.Add(document);
@@ -66,10 +58,6 @@ public sealed class SubmissionService(
         await db.SaveChangesAsync(ct);
     }
 
-    /// <summary>
-    /// Adds a new immutable version. Earlier versions are never modified. Two saves in one transaction
-    /// because the document and the submission reference each other.
-    /// </summary>
     public async Task<DocumentDto> UploadDocumentAsync(Guid submissionId, FileUpload? file, CancellationToken ct)
     {
         var submission = await access.LoadVisibleAsync(submissionId, ct);
@@ -163,7 +151,6 @@ public sealed class SubmissionService(
         await db.SaveChangesAsync(ct);
     }
 
-    /// <summary>Every entry records the document version the action applied to.</summary>
     private void Audit(
         Submission submission, AuditAction action, SubmissionStatus from, int? reviewerId = null, string? comment = null)
     {

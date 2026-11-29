@@ -2,7 +2,6 @@ using CountryDocumentSubmission.Domain.Enums;
 
 namespace CountryDocumentSubmission.Domain.Entities;
 
-/// <summary>Append-only record of a workflow action. Also the source of review-round history.</summary>
 public class SubmissionAudit
 {
     public long Id { get; private set; }

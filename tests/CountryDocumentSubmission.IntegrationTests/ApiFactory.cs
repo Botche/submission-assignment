@@ -9,7 +9,6 @@ using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace CountryDocumentSubmission.IntegrationTests;
 
-/// <summary>Runs the real API against a throw-away SQLite file and blob folder.</summary>
 public sealed class ApiFactory : WebApplicationFactory<Program>
 {
     private readonly string _root = Path.Combine(Path.GetTempPath(), "cds-tests", Guid.NewGuid().ToString("N"));
@@ -79,7 +78,6 @@ public static class HttpClientExtensions
         return (await response.Content.ReadFromJsonAsync<T>(ApiFactory.Json))!;
     }
 
-    /// <summary>Like Assert.Equal on the status code, but shows the response body when it fails.</summary>
     public static async Task EnsureStatusAsync(this HttpResponseMessage response, System.Net.HttpStatusCode expected)
     {
         if (response.StatusCode != expected)

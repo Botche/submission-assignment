@@ -50,7 +50,6 @@ public class WorkflowTests(ApiFactory factory) : IClassFixture<ApiFactory>
         Assert.Equal([1, 2], documents.Select(d => d.Version));
         var v2 = documents[1];
 
-        // v1 is untouched: same metadata and same bytes.
         Assert.Equal(v1, documents[0]);
         Assert.Equal("%PDF original", await _editor.GetStringAsync($"/api/v1/submissions/{s.Id}/documents/1/content"));
         Assert.Equal("%PDF revised", await _editor.GetStringAsync($"/api/v1/submissions/{s.Id}/documents/2/content"));
@@ -59,7 +58,6 @@ public class WorkflowTests(ApiFactory factory) : IClassFixture<ApiFactory>
         Assert.Equal(SubmissionStatus.Approved, final.Status);
         Assert.Equal(v2.Id, final.ApprovedDocumentId);
 
-        // Both review rounds are visible in the audit, each pointing at the version it concerned.
         var history = await _editor.GetOkAsync<List<AuditEntryDto>>($"/api/v1/submissions/{s.Id}/history");
         Assert.Equal(
             [

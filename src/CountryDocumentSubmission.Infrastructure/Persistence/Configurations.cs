@@ -46,7 +46,6 @@ internal sealed class SubmissionConfiguration : IEntityTypeConfiguration<Submiss
         b.HasOne<User>().WithMany().HasForeignKey(s => s.CreatedById).OnDelete(DeleteBehavior.Restrict);
         b.HasOne<User>().WithMany().HasForeignKey(s => s.AssignedReviewerId).OnDelete(DeleteBehavior.Restrict);
 
-        // Required reference to the current document version.
         b.HasOne<DocumentMetadata>().WithMany().HasForeignKey(s => s.DocumentId).OnDelete(DeleteBehavior.Restrict);
 
         b.HasIndex(s => new { s.CountryId, s.Status });
@@ -63,7 +62,6 @@ internal sealed class DocumentMetadataConfiguration : IEntityTypeConfiguration<D
         b.Property(d => d.Sha256).HasMaxLength(64);
         b.Property(d => d.BlobLocation).HasMaxLength(500);
 
-        // Nullable back-reference: null only between inserting the document and inserting its submission.
         b.HasOne<Submission>().WithMany().HasForeignKey(d => d.SubmissionId).OnDelete(DeleteBehavior.Restrict);
         b.HasOne<User>().WithMany().HasForeignKey(d => d.UploadedById).OnDelete(DeleteBehavior.Restrict);
 

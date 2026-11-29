@@ -9,7 +9,6 @@ namespace CountryDocumentSubmission.Api.Controllers;
 [Produces("application/json")]
 public sealed class CountriesController(SubmissionQueries queries) : ControllerBase
 {
-    /// <summary>Reviewers the caller can assign a submission to in this country.</summary>
     [HttpGet("{countryCode}/reviewers")]
     public Task<IReadOnlyList<ReviewerDto>> Reviewers(string countryCode, CancellationToken ct) =>
         queries.GetEligibleReviewersAsync(countryCode, ct);

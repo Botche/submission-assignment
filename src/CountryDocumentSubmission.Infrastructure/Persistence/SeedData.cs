@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CountryDocumentSubmission.Infrastructure.Persistence;
 
-/// <summary>Fictional users and countries. Listed in the README for use with the X-User-Id header.</summary>
 public static class SeedData
 {
     public const int Bulgaria = 1;
