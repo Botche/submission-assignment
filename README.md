@@ -164,9 +164,6 @@ src/
   database enforce that a submission always has a document. The cost is a short window inside the creation
   transaction where `SubmissionId` is null, plus two or three saves per write instead of one. The alternative (only
   `Document.SubmissionId`, current = highest version) avoids the cycle but needs a query to find the current version.
-- **The audit is the history source**, with no separate `ReviewRound` table. That means fewer tables and one place
-  to look. Review rounds are reconstructed from the `Submitted → Returned/Approved` entries. A dedicated table would
-  make review reporting easier.
 - **Blob first, then database.** If the database step fails, the blob is orphaned but nothing references it. This is
   acceptable here; a periodic cleanup job would remove unreferenced blobs.
 - **404 instead of 403 for other countries**, so the API doesn't reveal that a submission exists.
@@ -176,7 +173,7 @@ src/
 ## What I'd do next for production
 
 Real OIDC authentication; cloud blob storage and malware scanning of uploads; EF migrations; pagination on lists;
-a `ReviewRound` read model if reporting is needed; notifications on submit, return and approve; observability
+notifications on submit, return and approve; observability
 (OpenTelemetry traces and metrics, structured logs); content-type sniffing instead of trusting file extensions.
 
 ## Bonus: AI-assisted document preparation (sketch)
