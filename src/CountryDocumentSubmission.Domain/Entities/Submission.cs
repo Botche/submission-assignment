@@ -110,7 +110,8 @@ public class Submission
         Status = SubmissionStatus.Cancelled;
     }
 
-    private void EnsureDocumentEditable(string action)
+    /// <summary>Throws if the document is locked (only Draft and Returned allow changes).</summary>
+    public void EnsureDocumentEditable(string action = "change the document")
     {
         if (!CanChangeDocument)
             throw new InvalidStateTransitionException($"Cannot {action} when the submission is {Status}.");
