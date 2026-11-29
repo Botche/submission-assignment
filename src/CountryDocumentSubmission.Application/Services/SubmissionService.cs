@@ -75,7 +75,15 @@ public sealed class SubmissionService(
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
 
         db.Documents.Add(document);
-        await db.SaveChangesAsync(ct);
+        try
+        {
+            await db.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException)
+        {
+            // Unique (SubmissionId, Version): another upload took this version number first.
+            throw new ConflictException($"Version {nextVersion} was uploaded by another request. Reload and try again.");
+        }
 
         submission.ReplaceDocument(document.Id);
         Audit(submission, AuditAction.DocumentUploaded, submission.Status);

@@ -15,7 +15,7 @@ public sealed class ApiExceptionHandler(IProblemDetailsService problemDetails) :
             ForbiddenException => (StatusCodes.Status403Forbidden, "Forbidden"),
             NotFoundException => (StatusCodes.Status404NotFound, "Not found"),
             InvalidStateTransitionException => (StatusCodes.Status409Conflict, "Invalid state transition"),
-            DbUpdateConcurrencyException => (StatusCodes.Status409Conflict, "Concurrent update"),
+            ConflictException or DbUpdateConcurrencyException => (StatusCodes.Status409Conflict, "Concurrent update"),
             _ => (0, string.Empty)
         };
 

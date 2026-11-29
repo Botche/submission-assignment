@@ -83,6 +83,24 @@ public class WorkflowTests(ApiFactory factory) : IClassFixture<ApiFactory>
     }
 
     [Fact]
+    public async Task Concurrent_uploads_never_fail_with_500_or_duplicate_versions()
+    {
+        var s = await _editor.CreateSubmissionOkAsync();
+
+        var responses = await Task.WhenAll(
+            Enumerable.Range(0, 5).Select(i => factory.ClientFor(BgEditor).UploadVersionAsync(s.Id, $"%PDF {i}")));
+
+        Assert.All(responses, r => Assert.Contains(r.StatusCode, new[] { HttpStatusCode.Created, HttpStatusCode.Conflict }));
+
+        var documents = await _editor.GetOkAsync<List<DocumentDto>>($"/api/v1/submissions/{s.Id}/documents");
+        var created = responses.Count(r => r.StatusCode == HttpStatusCode.Created);
+        Assert.Equal(Enumerable.Range(1, created + 1), documents.Select(d => d.Version));
+
+        var current = await _editor.GetOkAsync<SubmissionDto>($"/api/v1/submissions/{s.Id}");
+        Assert.Equal(documents[^1].Id, current.CurrentDocument.Id);
+    }
+
+    [Fact]
     public async Task Invalid_transitions_return_409()
     {
         var s = await _editor.CreateSubmissionOkAsync();
