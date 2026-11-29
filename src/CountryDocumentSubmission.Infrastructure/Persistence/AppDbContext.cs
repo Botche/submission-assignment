@@ -32,7 +32,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     {
         foreach (var entry in ChangeTracker.Entries<Submission>())
         {
-            if (entry.State == EntityState.Modified) entry.Entity.RowVersion = Guid.NewGuid();
+            if (entry.State == EntityState.Modified) entry.Property(s => s.RowVersion).CurrentValue = Guid.NewGuid();
         }
 
         return base.SaveChangesAsync(cancellationToken);

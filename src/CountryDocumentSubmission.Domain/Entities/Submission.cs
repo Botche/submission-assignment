@@ -18,7 +18,7 @@ public class Submission
     public string? RecipientName { get; private set; }
     public DateTime? CompletedAt { get; private set; }
 
-    public Guid RowVersion { get; set; }
+    public Guid RowVersion { get; private set; }
 
     public Country? Country { get; private set; }
 
