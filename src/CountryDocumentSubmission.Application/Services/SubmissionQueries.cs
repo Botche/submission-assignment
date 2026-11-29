@@ -89,7 +89,7 @@ public sealed class SubmissionQueries(
     public async Task<IReadOnlyList<ReviewerDto>> GetEligibleReviewersAsync(string countryCode, CancellationToken ct)
     {
         var country = await db.Countries.AsNoTracking()
-            .SingleOrDefaultAsync(c => c.Code == countryCode.ToUpper(), ct);
+            .SingleOrDefaultAsync(c => c.Code == countryCode.ToUpperInvariant(), ct);
 
         if (country is null || !user.CountryIds.Contains(country.Id))
             throw new NotFoundException($"Country '{countryCode}' was not found.");

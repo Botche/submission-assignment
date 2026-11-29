@@ -16,7 +16,7 @@ public sealed class SubmissionService(
 {
     public async Task<Guid> CreateAsync(string countryCode, string title, FileUpload? file, CancellationToken ct)
     {
-        var country = await db.Countries.SingleOrDefaultAsync(c => c.Code == countryCode.ToUpper(), ct)
+        var country = await db.Countries.SingleOrDefaultAsync(c => c.Code == countryCode.ToUpperInvariant(), ct)
                       ?? throw new ValidationException($"Unknown country '{countryCode}'.");
 
         if (!user.HasRole(country.Id, Role.Editor))
