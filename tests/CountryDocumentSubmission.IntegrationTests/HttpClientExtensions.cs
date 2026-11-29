@@ -34,6 +34,9 @@ public static class HttpClientExtensions
     public static Task<HttpResponseMessage> PostActionAsync(this HttpClient client, Guid id, string action, object body) =>
         client.PostAsJsonAsync($"/api/v1/submissions/{id}/{action}", body, ApiFactory.Json);
 
+    public static Task<HttpResponseMessage> PatchTitleAsync(this HttpClient client, Guid id, string title) =>
+        client.PatchAsJsonAsync($"/api/v1/submissions/{id}", new { title }, ApiFactory.Json);
+
     public static Task<HttpResponseMessage> UploadVersionAsync(this HttpClient client, Guid id, string content) =>
         client.PostAsync($"/api/v1/submissions/{id}/documents", PdfForm(content));
 

@@ -103,6 +103,29 @@ public class WorkflowTests(ApiFactory factory) : IClassFixture<ApiFactory>
     }
 
     [Fact]
+    public async Task Title_can_be_changed_while_draft_and_is_audited()
+    {
+        var s = await _editor.CreateSubmissionOkAsync();
+
+        await (await _editor.PatchTitleAsync(s.Id, "  Revised title  ")).EnsureStatusAsync(HttpStatusCode.OK);
+
+        var updated = await _editor.GetOkAsync<SubmissionDto>($"/api/v1/submissions/{s.Id}");
+        Assert.Equal("Revised title", updated.Title);
+
+        var history = await _editor.GetOkAsync<List<AuditEntryDto>>($"/api/v1/submissions/{s.Id}/history");
+        Assert.Equal(AuditAction.TitleChanged, history[^1].Action);
+    }
+
+    [Fact]
+    public async Task Title_is_locked_while_pending_review()
+    {
+        var s = await _editor.CreateSubmissionOkAsync();
+        await _editor.PostActionAsync(s.Id, "submit", new { reviewerId = BgReviewer });
+
+        await (await _editor.PatchTitleAsync(s.Id, "Too late")).EnsureStatusAsync(HttpStatusCode.Conflict);
+    }
+
+    [Fact]
     public async Task Invalid_transitions_return_409()
     {
         var s = await _editor.CreateSubmissionOkAsync();

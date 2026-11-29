@@ -141,6 +141,30 @@ public class AuthorizationTests(ApiFactory factory) : IClassFixture<ApiFactory>
     }
 
     [Fact]
+    public async Task Reviewer_cannot_change_title()
+    {
+        var s = await _bgEditor.CreateSubmissionOkAsync();
+
+        await (await _bgReviewer.PatchTitleAsync(s.Id, "Hijacked")).EnsureStatusAsync(HttpStatusCode.Forbidden);
+    }
+
+    [Fact]
+    public async Task Eligible_reviewers_are_the_countrys_reviewers()
+    {
+        var reviewers = await _bgEditor.GetOkAsync<List<ReviewerDto>>("/api/v1/countries/bg/reviewers");
+
+        Assert.Equal(
+            new HashSet<Guid> { BgReviewer, BgReviewer2, BgEditorAndReviewer, MultiCountryReviewer },
+            reviewers.Select(r => r.Id).ToHashSet());
+    }
+
+    [Fact]
+    public async Task Eligible_reviewers_of_another_country_return_404()
+    {
+        await (await _bgEditor.GetAsync("/api/v1/countries/RO/reviewers")).EnsureStatusAsync(HttpStatusCode.NotFound);
+    }
+
+    [Fact]
     public async Task List_can_be_filtered_by_status()
     {
         var pending = await PendingReviewAsync();
