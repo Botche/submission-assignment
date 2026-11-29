@@ -27,7 +27,7 @@ public sealed class SubmissionService(
         var document = await uploader.StoreAsync(file, version: 1, user.Id, submissionId: null, ct);
 
         // Document and submission reference each other, so they are saved in steps inside one transaction.
-        await using var transaction = await db.Database.BeginTransactionAsync(ct);
+        await using var transaction = await db.BeginTransactionAsync(ct);
 
         db.Documents.Add(document);
         await db.SaveChangesAsync(ct);
@@ -72,7 +72,7 @@ public sealed class SubmissionService(
 
         var document = await uploader.StoreAsync(file, nextVersion, user.Id, submissionId, ct);
 
-        await using var transaction = await db.Database.BeginTransactionAsync(ct);
+        await using var transaction = await db.BeginTransactionAsync(ct);
 
         db.Documents.Add(document);
         try

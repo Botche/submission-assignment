@@ -1,6 +1,7 @@
 using CountryDocumentSubmission.Application.Abstractions;
 using CountryDocumentSubmission.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace CountryDocumentSubmission.Infrastructure.Persistence;
 
@@ -12,6 +13,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Submission> Submissions => Set<Submission>();
     public DbSet<DocumentMetadata> Documents => Set<DocumentMetadata>();
     public DbSet<SubmissionAudit> Audits => Set<SubmissionAudit>();
+
+    public Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default) =>
+        Database.BeginTransactionAsync(cancellationToken);
 
     protected override void ConfigureConventions(ModelConfigurationBuilder builder)
     {

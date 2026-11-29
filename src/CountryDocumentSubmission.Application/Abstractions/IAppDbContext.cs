@@ -1,6 +1,6 @@
 using CountryDocumentSubmission.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace CountryDocumentSubmission.Application.Abstractions;
 
@@ -13,7 +13,7 @@ public interface IAppDbContext
     DbSet<DocumentMetadata> Documents { get; }
     DbSet<SubmissionAudit> Audits { get; }
 
-    DatabaseFacade Database { get; }
+    Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default);
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }
