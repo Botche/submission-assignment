@@ -33,14 +33,22 @@ public static class SeedData
             new User { Id = MultiCountryReviewer, Name = "Sofia Marin" });
 
         modelBuilder.Entity<UserCountryRole>().HasData(
-            new UserCountryRole { Id = new Guid("00000000-0000-0000-0003-000000000001"), UserId = BgEditor, CountryId = Bulgaria, Role = Role.Editor },
-            new UserCountryRole { Id = new Guid("00000000-0000-0000-0003-000000000002"), UserId = BgReviewer, CountryId = Bulgaria, Role = Role.Reviewer },
-            new UserCountryRole { Id = new Guid("00000000-0000-0000-0003-000000000003"), UserId = BgReviewer2, CountryId = Bulgaria, Role = Role.Reviewer },
-            new UserCountryRole { Id = new Guid("00000000-0000-0000-0003-000000000004"), UserId = RoEditor, CountryId = Romania, Role = Role.Editor },
-            new UserCountryRole { Id = new Guid("00000000-0000-0000-0003-000000000005"), UserId = RoReviewer, CountryId = Romania, Role = Role.Reviewer },
-            new UserCountryRole { Id = new Guid("00000000-0000-0000-0003-000000000006"), UserId = BgEditorAndReviewer, CountryId = Bulgaria, Role = Role.Editor },
-            new UserCountryRole { Id = new Guid("00000000-0000-0000-0003-000000000007"), UserId = BgEditorAndReviewer, CountryId = Bulgaria, Role = Role.Reviewer },
-            new UserCountryRole { Id = new Guid("00000000-0000-0000-0003-000000000008"), UserId = MultiCountryReviewer, CountryId = Bulgaria, Role = Role.Reviewer },
-            new UserCountryRole { Id = new Guid("00000000-0000-0000-0003-000000000009"), UserId = MultiCountryReviewer, CountryId = Romania, Role = Role.Reviewer });
+            CountryRole(1, BgEditor, Bulgaria, Role.Editor),
+            CountryRole(2, BgReviewer, Bulgaria, Role.Reviewer),
+            CountryRole(3, BgReviewer2, Bulgaria, Role.Reviewer),
+            CountryRole(4, RoEditor, Romania, Role.Editor),
+            CountryRole(5, RoReviewer, Romania, Role.Reviewer),
+            CountryRole(6, BgEditorAndReviewer, Bulgaria, Role.Editor),
+            CountryRole(7, BgEditorAndReviewer, Bulgaria, Role.Reviewer),
+            CountryRole(8, MultiCountryReviewer, Bulgaria, Role.Reviewer),
+            CountryRole(9, MultiCountryReviewer, Romania, Role.Reviewer));
     }
+
+    private static UserCountryRole CountryRole(int number, Guid userId, Guid countryId, Role role) => new()
+    {
+        Id = new Guid($"00000000-0000-0000-0003-{number:D12}"),
+        UserId = userId,
+        CountryId = countryId,
+        Role = role
+    };
 }
