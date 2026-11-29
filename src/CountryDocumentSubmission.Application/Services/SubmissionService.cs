@@ -32,7 +32,7 @@ public sealed class SubmissionService(
         db.Documents.Add(document);
         await db.SaveChangesAsync(ct);
 
-        var now = clock.GetUtcNow();
+        var now = clock.GetUtcNow().UtcDateTime;
         var submission = Submission.Create(country.Id, title, user.Id, document.Id, now);
         db.Submissions.Add(submission);
         db.Audits.Add(SubmissionAudit.Record(
@@ -141,7 +141,7 @@ public sealed class SubmissionService(
         access.RequireEditor(submission);
 
         var from = submission.Status;
-        submission.Distribute(recipient, clock.GetUtcNow());
+        submission.Distribute(recipient, clock.GetUtcNow().UtcDateTime);
 
         Audit(submission, AuditAction.Distributed, from, comment: $"Recipient: {submission.RecipientName}");
         await db.SaveChangesAsync(ct);
@@ -163,7 +163,7 @@ public sealed class SubmissionService(
         Submission submission, AuditAction action, SubmissionStatus from, int? reviewerId = null, string? comment = null)
     {
         db.Audits.Add(SubmissionAudit.Record(
-            submission.Id, user.Id, action, from, submission.Status, clock.GetUtcNow(),
+            submission.Id, user.Id, action, from, submission.Status, clock.GetUtcNow().UtcDateTime,
             submission.DocumentId, reviewerId, comment));
     }
 }

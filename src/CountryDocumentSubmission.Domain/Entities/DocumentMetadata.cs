@@ -13,7 +13,7 @@ public class DocumentMetadata
     public string Sha256 { get; private set; } = null!;
     public string BlobLocation { get; private set; } = null!;
     public int UploadedById { get; private set; }
-    public DateTimeOffset UploadedAt { get; private set; }
+    public DateTime UploadedAt { get; private set; }
 
     private DocumentMetadata() { }
 
@@ -25,7 +25,7 @@ public class DocumentMetadata
         string sha256,
         string blobLocation,
         int uploadedById,
-        DateTimeOffset uploadedAt,
+        DateTime uploadedAt,
         Guid? submissionId = null)
     {
         if (version < 1) throw new DomainValidationException("Version must be 1 or higher.");

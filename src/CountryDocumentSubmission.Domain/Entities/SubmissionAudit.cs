@@ -13,7 +13,7 @@ public class SubmissionAudit
     public SubmissionStatus ToStatus { get; private set; }
     public int? ReviewerId { get; private set; }
     public string? Comment { get; private set; }
-    public DateTimeOffset OccurredAt { get; private set; }
+    public DateTime OccurredAt { get; private set; }
 
     private SubmissionAudit() { }
 
@@ -23,7 +23,7 @@ public class SubmissionAudit
         AuditAction action,
         SubmissionStatus? fromStatus,
         SubmissionStatus toStatus,
-        DateTimeOffset occurredAt,
+        DateTime occurredAt,
         Guid? documentId = null,
         int? reviewerId = null,
         string? comment = null) => new()

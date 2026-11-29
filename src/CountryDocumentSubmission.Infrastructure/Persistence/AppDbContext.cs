@@ -1,7 +1,6 @@
 using CountryDocumentSubmission.Application.Abstractions;
 using CountryDocumentSubmission.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace CountryDocumentSubmission.Infrastructure.Persistence;
 
@@ -16,8 +15,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
     protected override void ConfigureConventions(ModelConfigurationBuilder builder)
     {
-        // SQLite cannot sort or compare DateTimeOffset natively; store it as a sortable long.
-        builder.Properties<DateTimeOffset>().HaveConversion<DateTimeOffsetToBinaryConverter>();
+        // SQLite returns DateTime with Kind = Unspecified; all timestamps are stored as UTC.
+        builder.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>();
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

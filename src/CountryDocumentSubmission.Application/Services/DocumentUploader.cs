@@ -40,7 +40,7 @@ public sealed class DocumentUploader(IBlobStorage blobStorage, TimeProvider cloc
             sha256,
             location,
             uploadedById,
-            clock.GetUtcNow(),
+            clock.GetUtcNow().UtcDateTime,
             submissionId);
     }
 

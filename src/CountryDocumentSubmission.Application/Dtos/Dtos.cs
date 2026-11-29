@@ -12,7 +12,7 @@ public sealed record DocumentDto(
     long SizeBytes,
     string Sha256,
     int UploadedById,
-    DateTimeOffset UploadedAt);
+    DateTime UploadedAt);
 
 public sealed record SubmissionDto(
     Guid Id,
@@ -20,10 +20,10 @@ public sealed record SubmissionDto(
     string Title,
     SubmissionStatus Status,
     int CreatedById,
-    DateTimeOffset CreatedAt,
+    DateTime CreatedAt,
     int? AssignedReviewerId,
     string? RecipientName,
-    DateTimeOffset? CompletedAt,
+    DateTime? CompletedAt,
     DocumentDto CurrentDocument,
     Guid? ApprovedDocumentId);
 
@@ -33,7 +33,7 @@ public sealed record SubmissionSummaryDto(
     string Title,
     SubmissionStatus Status,
     int CreatedById,
-    DateTimeOffset CreatedAt,
+    DateTime CreatedAt,
     int? AssignedReviewerId);
 
 public sealed record AuditEntryDto(
@@ -47,7 +47,7 @@ public sealed record AuditEntryDto(
     int? DocumentVersion,
     int? ReviewerId,
     string? Comment,
-    DateTimeOffset OccurredAt);
+    DateTime OccurredAt);
 
 public sealed record ReviewerDto(int Id, string Name);
 

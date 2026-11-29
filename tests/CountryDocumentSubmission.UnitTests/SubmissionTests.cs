@@ -8,7 +8,7 @@ public class SubmissionTests
 {
     private const int EditorId = 1;
     private const int ReviewerId = 2;
-    private static readonly DateTimeOffset Now = new(2026, 1, 1, 9, 0, 0, TimeSpan.Zero);
+    private static readonly DateTime Now = new(2026, 1, 1, 9, 0, 0, DateTimeKind.Utc);
 
     private static Submission NewDraft() => Submission.Create(1, "Budget decision", EditorId, Guid.NewGuid(), Now);
 

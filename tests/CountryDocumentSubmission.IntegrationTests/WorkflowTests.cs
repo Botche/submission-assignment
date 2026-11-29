@@ -25,6 +25,8 @@ public class WorkflowTests(ApiFactory factory) : IClassFixture<ApiFactory>
         Assert.Equal(SubmissionStatus.Completed, final.Status);
         Assert.Equal("Regional office", final.RecipientName);
         Assert.Equal(s.CurrentDocument.Id, final.ApprovedDocumentId);
+        Assert.Equal(DateTimeKind.Utc, final.CreatedAt.Kind);
+        Assert.Equal(DateTimeKind.Utc, final.CompletedAt!.Value.Kind);
 
         var history = await _editor.GetOkAsync<List<AuditEntryDto>>($"/api/v1/submissions/{s.Id}/history");
         Assert.Equal(
